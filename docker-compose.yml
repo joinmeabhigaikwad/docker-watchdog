@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  docker-watchdog:
+    build: .
+    container_name: docker-watchdog
+    restart: unless-stopped
+
+    # Mount the Docker socket so the watchdog can talk to Docker daemon
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      
+    environment:
+      # ── Identity ──────────────────────────────────────────────
+      SERVER_NAME: "production-server-01"
+
+      # ── Polling ───────────────────────────────────────────────
+      POLL_INTERVAL: "60"        # check every 60 seconds
+      REPORT_INTERVAL: "60"      # full report every 60 ticks (= 1 hr)
+
+      # ── SMTP (Gmail example) ──────────────────────────────────
+      SMTP_HOST: "smtp.gmail.com"
+      SMTP_PORT: "465"
+      SMTP_USE_SSL: "true"
+      SMTP_USER: "your email"
+      SMTP_PASSWORD: "smpt app password"   # Gmail: use App Password, not main password
+      SMTP_FROM: "from sender"
+      SMTP_TO: "send to"

@@ -1,0 +1,5 @@
+container_state.json
+watchdog.log
+__pycache__/
+*.pyc
+.env
